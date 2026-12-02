@@ -1,7 +1,7 @@
 import string
 
 from .poetree_error import PoetreeError
-from .tokens import Token, TokenType as T
+from .tokens_placeholder import Token, TokenType as T
 
 KEYWORDS = {
     "poem": T.POEM, "form": T.FORM, "theme": T.THEME, "mood": T.MOOD,
