@@ -1,8 +1,16 @@
+##Turns Poetree source into tokens
+
+##Lexer reads the program 1 char at a time from left to right and at each position looks
+##at the currentchar to decide what kind of tokenh starts there, reads the whoile token then moves on.
+##both whitespace and comments dont make a token
 import string
 
 from .poetree_error import PoetreeError
 from .tokens_placeholder import Token, TokenType as T
 
+##These are the reserved words and the token type each one produces
+##The keywords are case sensitive
+##If we want to rename one of the keywords this is the only place we have to chnage it
 KEYWORDS = {
     "poem": T.POEM, "form": T.FORM, "theme": T.THEME, "mood": T.MOOD,
     "stanza": T.STANZA, "line": T.LINE, "recite": T.RECITE, "check": T.CHECK,
@@ -14,7 +22,8 @@ KEYWORDS = {
     "and": T.AND, "or": T.OR, "not": T.NOT,
     "inspire": T.INSPIRE, "silent": T.SILENT,
 }
-
+##Operators and punctuation and there token types
+## 2 char operators are listed and tried first
 SYMBOLS = {
     "<=": T.LESS_EQUAL, ">=": T.GREATER_EQUAL,
     "==": T.EQUAL_EQUAL, "!=": T.BANG_EQUAL,
@@ -23,10 +32,13 @@ SYMBOLS = {
     "(": T.LPAREN, ")": T.RPAREN, "{": T.LBRACE, "}": T.RBRACE,
     "[": T.LBRACKET, "]": T.RBRACKET, ",": T.COMMA, ";": T.SEMICOLON,
 }
-
+##lists the characters that are allowed in each part of a word
 LETTERS = set(string.ascii_letters)
 DIGITS = set(string.digits)
 WORD_CHARS = LETTERS | DIGITS | {"_"}
+##Sometimes pdfs and docs insert invisible whitespaces that arent actually considered spaces which would mean 
+## normally a lexer wouldnt pick on them being different so this makes it so that the lexer treats them as sapces 
+## so that if we ever copy code from anther document it will still work
 INVISIBLE = {"​", "‌", "‍", "⁠", "﻿"}
 
 
