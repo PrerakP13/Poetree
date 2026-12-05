@@ -6,7 +6,7 @@
 import string
 
 from poetree_error import PoetreeError
-from lexer.token import Token, TokenType as T
+from lexer.tokens import Token, TokenType as T
 
 ##These are the reserved words and the token type each one produces
 ##The keywords are case sensitive
