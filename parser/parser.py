@@ -56,3 +56,38 @@ class Parser:
         """allows to see the next token without changing the current location.
         :- Next token or EOF"""
         return self.tokens[min(self.pos + 1, len(self.tokens) - 1)]
+
+    def parse(self):
+        """Parse an empty poem"""
+
+        self._expect(T.POEM, "Expect poem")
+        title = self._expect(T.STRING, "Expected poem title")
+        self._expect (T.LBRACE, "Expected '{'")
+
+        statements = []
+
+        while not self._check(T.RBRACE):
+            statements.append(self._statement())
+
+
+        self._expect (T.RBRACE, "EXPECTED '}'")
+        self._expect(T.END_OF_FILE, "Expected end of file")
+
+        return title.text, statements
+
+    def _speak(self):
+        """parses a speak statement"""
+
+        self._expect(T.SPEAK, "Expected Speak")
+        value = self._expect(T.STRING, "Expected string")
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return value.text
+
+    def _statement(self):
+        """Identifies the statement type"""
+
+        if self._check(T.SPEAK):
+            return self._speak()
+
+        raise PoetreeError("Unknown statement", self._current().line)
