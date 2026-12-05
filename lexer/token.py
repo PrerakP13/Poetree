@@ -1,35 +1,65 @@
-"""
-token.py
-
-Defines the Token class used by the Poetree lexer and parser.
-"""
-
 from dataclasses import dataclass
-from tokens_placeholder import TokenType
+from enum import Enum, auto
+
+
+class TokenType(Enum):
+    INTEGER = auto()
+    STRING = auto()
+    IDENTIFIER = auto()
+    POEM = auto()
+    FORM = auto()
+    THEME = auto()
+    MOOD = auto()
+    STANZA = auto()
+    LINE = auto()
+    RECITE = auto()
+    CHECK = auto()
+    HAIKU = auto()
+    COUPLET = auto()
+    LIMERICK = auto()
+    SONNET = auto()
+    FREE = auto()
+    CALM = auto()
+    LOUD = auto()
+    QUIET = auto()
+    LET = auto()
+    SPEAK = auto()
+    WHEN = auto()
+    OTHERWISE = auto()
+    REFRAIN = auto()
+    WHILE = auto()
+    VERSE = auto()
+    ECHO = auto()
+    AND = auto()
+    OR = auto()
+    NOT = auto()
+    INSPIRE = auto()
+    SILENT = auto()
+    PLUS = auto()
+    MINUS = auto()
+    STAR = auto()
+    SLASH = auto()
+    PERCENT = auto()
+    EQUALS = auto()
+    EQUAL_EQUAL = auto()
+    BANG_EQUAL = auto()
+    LESS = auto()
+    LESS_EQUAL = auto()
+    GREATER = auto()
+    GREATER_EQUAL = auto()
+    LPAREN = auto()
+    RPAREN = auto()
+    LBRACE = auto()
+    RBRACE = auto()
+    LBRACKET = auto()
+    RBRACKET = auto()
+    COMMA = auto()
+    SEMICOLON = auto()
+    END_OF_FILE = auto()
 
 
 @dataclass(frozen=True)
 class Token:
-    """
-    Represents a lexical token.
-
-    Attributes:
-        type: The category of the token.
-        text: The original text from the source code.
-        line: The line number where the token appears.
-    """
-
     type: TokenType
     text: str
     line: int
-
-    def __str__(self) -> str:
-        return f"{self.type.name}('{self.text}')"
-
-    def __repr__(self) -> str:
-        return (
-            f"Token("
-            f"type={self.type.name}, "
-            f"text='{self.text}', "
-            f"line={self.line})"
-        )

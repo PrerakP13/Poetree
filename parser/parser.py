@@ -1,5 +1,5 @@
 from poetree_error import PoetreeError
-from lexer.tokens_placeholder import Token, TokenType as T
+from lexer.token import Token, TokenType as T
 
 
 
