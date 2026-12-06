@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from ast.node import Node
+from AST.node import Node
 
 
 @dataclass

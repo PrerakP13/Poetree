@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from ast.node import Node
+from AST.node import Node
 from poetree_error import PoetreeError
 
 # Built-ins have their own nodes; a verse may not take one of their names.
