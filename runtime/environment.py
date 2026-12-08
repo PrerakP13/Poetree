@@ -7,7 +7,7 @@ class Environment:
         self.functions = {}
         if poem is None and parent is not None:
             poem = parent.poem
-        self.poem = None
+        self.poem = poem
 
     def _owner(self, table, name):
         """Find the closest scope whose table has name, or None."""
