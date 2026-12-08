@@ -1,0 +1,35 @@
+from myast.node import Node
+
+from poetree_error import PoetreeError
+
+
+class CharAccessNode(Node):
+    """
+    expression[index]
+    """
+
+    def __init__(self, expression, index):
+        self.expression = expression
+        self.index = index
+
+    def evaluate(self, environment):
+
+        text = str(
+            self.expression.evaluate(environment)
+        )
+
+        idx = self.index.evaluate(environment)
+
+        if idx < 0 or idx >= len(text):
+            raise PoetreeError(
+                f"Character index {idx} is out of range."
+            )
+
+        return text[idx]
+
+    def __repr__(self):
+        return (
+            f"CharAccessNode("
+            f"{self.expression}, "
+            f"{self.index})"
+        )
