@@ -19,6 +19,10 @@ from AST.expressions.unary_op_node import UnaryOpNode
 from AST.expressions.char_access_node import CharAccessNode
 from AST.expressions.function_call_node import FunctionCallNode
 from AST.statements.while_node import WhileNode
+from AST.poetry.line_node import LineNode
+from AST.poetry.recite_node import ReciteNode
+from AST.poetry.check_node import CheckNode
+
 
 class Parser:
     """
@@ -236,7 +240,7 @@ class Parser:
             return self._assignment()
 
         if self._check(T.WHEN):
-            return self._logical_or()
+            return self._if_stmt()
 
         if self._check(T.REFRAIN):
             return self._while_stmt()
@@ -261,6 +265,12 @@ class Parser:
 
         if self._check(T.LINE):
             return self._line()
+
+        if self._check(T.RECITE):
+            return self._recite()
+
+        if self._check(T.CHECK):
+            return self._check_poem()
 
 
 
