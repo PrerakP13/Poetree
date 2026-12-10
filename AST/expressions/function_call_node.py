@@ -3,6 +3,7 @@ from AST.node import Node
 from runtime.environment import Environment
 from runtime_exception import ReturnException
 from poetree_error import PoetreeError
+from runtime.builtin_verses import BUILTINS
 
 
 class FunctionCallNode(Node):
@@ -14,6 +15,25 @@ class FunctionCallNode(Node):
         self.arguments = arguments
 
     def evaluate(self, environment):
+        if self.name in BUILTINS:
+
+            count, run = BUILTINS[self.name]
+
+            values = [
+                argument.evaluate(environment)
+                for argument in self.arguments
+            ]
+
+            if len(values) != count:
+
+                raise PoetreeError(
+                    f"Function '{self.name}' expects "
+                    f"{count} arguments "
+                    f"but received {len(values)}.",
+                    self.token.line
+                )
+
+            return run(values, environment.poem, self.token.line)
 
         # Built-in functions
         if self.name == "length":
