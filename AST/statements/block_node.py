@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from AST.node import Node
+from runtime.environment import Environment
 
 
 @dataclass
@@ -9,5 +10,10 @@ class BlockNode(Node):
     line: int
 
     def evaluate(self, environment):
-        for statement in self.statements:
-            statement.evaluate(environment)
+         local = Environment(parent=environment)
+         for statement in self.statements:
+            statement.evaluate(local)
+
+    
+
+    

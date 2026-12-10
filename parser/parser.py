@@ -27,6 +27,8 @@ from AST.poetry.line_node import LineNode
 from AST.poetry.recite_node import ReciteNode
 from AST.poetry.check_node import CheckNode
 
+from AST.statements.return_node import ReturnNode
+
 
 class Parser:
     """
@@ -200,6 +202,7 @@ class Parser:
             body,
             start.line
         )
+    
 
     # ==================================================
     # PROGRAM
@@ -432,6 +435,30 @@ class Parser:
             fallback,
             start.line
         )
+    def _function_decl(self):
+            """Parses a verse declaration."""
+            start = self._expect(T.VERSE, "Expected verse")
+            name = self._expect(T.IDENTIFIER, "Expected function name")
+            self._expect(T.LPAREN, "Expected '('")
+            params = []
+    
+            if not self._check(T.RPAREN):
+                params.append(
+                    self._expect(T.IDENTIFIER, "Expected parameter").text)
+                while self._match(T.COMMA):
+                    params.append(
+                        self._expect(T.IDENTIFIER, "Expected parameter").text)
+    
+            self._expect(T.RPAREN, "Expected ')'")
+            body = self._block()
+            return FunctionDeclNode(name.text, params, body, start.line)
+    
+    def _return_stmt(self):
+        """Parses an echo statement."""
+        start = self._expect(T.ECHO, "Expected echo")
+        value = self._expression()
+        self._expect(T.SEMICOLON, "Expected ';' after statement")
+        return ReturnNode(value, start.line)
 
 
 
