@@ -5,7 +5,7 @@
 ##both whitespace and comments dont make a token
 import string
 
-from .poetree_error import PoetreeError
+from poetree_error import PoetreeError
 from .tokens_placeholder import Token, TokenType as T
 
 ##These are the reserved words and the token type each one produces
