@@ -1,4 +1,5 @@
 from AST.statements.expression_stmt_node import ExpressionStmtNode
+from AST.statements.variable_decl_node import VariableDeclNode
 from poetree_error import PoetreeError
 
 from lexer.token import Token
@@ -149,6 +150,36 @@ class Parser:
 
         return ProgramNode(
             poem,
+            start.line
+        )
+
+    def _variable_decl(self):
+
+        start = self._expect(
+            T.LET,
+            "Expected let"
+        )
+
+        name = self._expect(
+            T.IDENTIFIER,
+            "Expected variable name"
+        )
+
+        self._expect(
+            T.EQUALS,
+            "Expected '='"
+        )
+
+        value = self._expression()
+
+        self._expect(
+            T.SEMICOLON,
+            "Expected ';' after statement"
+        )
+
+        return VariableDeclNode(
+            name.text,
+            value,
             start.line
         )
 

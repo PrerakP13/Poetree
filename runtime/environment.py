@@ -23,7 +23,7 @@ class Environment:
             raise PoetreeError(f"'{name}' already exists", line)
         self.variables[name] = value
 
-    def lookup(self, name, line):
+    def lookup_variable(self, name, line):
         env = self._owner("variables", name)
         if env is None:
             raise PoetreeError(f"'{name}' isn't declared", line)

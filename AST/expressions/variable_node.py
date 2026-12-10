@@ -11,7 +11,7 @@ class VariableNode(Node):
         self.token = name_token
 
     def evaluate(self, environment):
-        return environment.lookup_variable(self.name)
+        return environment.lookup_variable(self.name, self.token.line)
 
     def __repr__(self):
         return f"VariableNode({self.name})"
