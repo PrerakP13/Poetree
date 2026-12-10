@@ -29,7 +29,7 @@ from AST.statements.while_node import WhileNode
 from AST.poetry.line_node import LineNode
 from AST.poetry.recite_node import ReciteNode
 from AST.poetry.check_node import CheckNode
-
+from AST.poetry.form_node import FormNode
 from AST.statements.return_node import ReturnNode
 
 
@@ -439,23 +439,6 @@ class Parser:
             fallback,
             start.line
         )
-    def _function_decl(self):
-            """Parses a verse declaration."""
-            start = self._expect(T.VERSE, "Expected verse")
-            name = self._expect(T.IDENTIFIER, "Expected function name")
-            self._expect(T.LPAREN, "Expected '('")
-            params = []
-    
-            if not self._check(T.RPAREN):
-                params.append(
-                    self._expect(T.IDENTIFIER, "Expected parameter").text)
-                while self._match(T.COMMA):
-                    params.append(
-                        self._expect(T.IDENTIFIER, "Expected parameter").text)
-    
-            self._expect(T.RPAREN, "Expected ')'")
-            body = self._block()
-            return FunctionDeclNode(name.text, params, body, start.line)
     
     def _return_stmt(self):
         """Parses an echo statement."""
@@ -494,6 +477,37 @@ class Parser:
         body = self._block()
 
         return StanzaNode(body, start.line)
+
+    def _form(self):
+        """Parses a form statement"""
+
+        start = self._expect(T.FORM, "Expected form")
+
+        if self._current().type not in (T.HAIKU, T.COUPLET, T.LIMERICK,
+                                        T.SONNET, T.FREE):
+            raise PoetreeError("Expected haiku, couplet, limerick, sonnet "
+                               "or free", self._current().line)
+
+        form = self._advance()
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return FormNode(form.text, start.line)
+
+    def _recite(self):
+        """Parses a recite statement"""
+
+        start = self._expect(T.RECITE, "Expected recite")
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return ReciteNode(start.line)
+
+    def _check_poem(self):
+        """Parses a check statement"""
+
+        start = self._expect(T.CHECK, "Expected check")
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return CheckNode(start.line)
 
 
     # ==================================================
@@ -728,9 +742,7 @@ class Parser:
 
             return value
 
-        print("Unexpected token:", token)
-        print("Token type:", token.type)
-        print("Token text:", token.text)
+        
 
         raise PoetreeError(
             "Expected a value",
