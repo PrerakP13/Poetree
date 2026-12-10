@@ -1,4 +1,4 @@
-from ..node import Node
+from AST.node import Node
 
 
 class ThemeNode(Node):

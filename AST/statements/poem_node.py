@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from AST.node import Node
 from poetree_error import PoetreeError
-from runtime_exception import ReturnSignal
+from runtime_exception import ReturnException
 
 
 @dataclass
@@ -15,5 +15,5 @@ class PoemNode(Node):
         environment.poem.title = self.title
         try:
             self.body.evaluate(environment)
-        except ReturnSignal as signal:
+        except ReturnException as signal:
             raise PoetreeError("echo outside a verse", self.line) from signal

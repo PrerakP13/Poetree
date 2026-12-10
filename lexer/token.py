@@ -5,7 +5,7 @@ Defines the Token class used by the Poetree lexer and parser.
 """
 
 from dataclasses import dataclass
-from tokens_placeholder import TokenType
+from lexer.tokens_placeholder import TokenType
 
 
 @dataclass(frozen=True)

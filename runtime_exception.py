@@ -24,3 +24,4 @@ class ReturnException(Exception):
         super().__init__()
 
         self.value = value
+
