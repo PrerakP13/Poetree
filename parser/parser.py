@@ -1,4 +1,5 @@
 from AST.statements.expression_stmt_node import ExpressionStmtNode
+from AST.statements.if_node import IfNode
 from AST.statements.variable_decl_node import VariableDeclNode
 from poetree_error import PoetreeError
 
@@ -236,7 +237,7 @@ class Parser:
             return self._assignment()
 
         if self._check(T.WHEN):
-            return self._logical_or()
+            return self._if_stmt()
 
         if self._check(T.REFRAIN):
             return self._while_stmt()
@@ -293,6 +294,47 @@ class Parser:
 
         return SpeakNode(
             value,
+            start.line
+        )
+
+    def _if_stmt(self):
+
+        start = self._expect(
+            T.WHEN,
+            "Expected when"
+        )
+
+        condition = self._expression()
+
+        body = self._block()
+
+        branches = [
+            (condition, body)
+        ]
+
+        fallback = None
+
+        while self._match(T.OTHERWISE):
+
+            if self._match(T.WHEN):
+
+                condition = self._expression()
+
+                body = self._block()
+
+                branches.append(
+                    (condition, body)
+                )
+
+            else:
+
+                fallback = self._block()
+
+                break
+
+        return IfNode(
+            branches,
+            fallback,
             start.line
         )
 
