@@ -15,6 +15,29 @@ class FunctionCallNode(Node):
 
     def evaluate(self, environment):
 
+        # Built-in functions
+        if self.name == "length":
+
+            values = [
+                argument.evaluate(environment)
+                for argument in self.arguments
+            ]
+
+            if len(values) != 1:
+                raise PoetreeError(
+                    "length() expects 1 argument",
+                    self.token.line
+                )
+
+            if not isinstance(values[0], (str, list)):
+                raise PoetreeError(
+                    "length() expects a string or list",
+                    self.token.line
+                )
+
+            return len(values[0])
+
+        # User-defined functions
         function = environment.lookup_function(
             self.name,
             self.token.line
@@ -26,7 +49,6 @@ class FunctionCallNode(Node):
         ]
 
         if len(values) != len(function.params):
-
             raise PoetreeError(
                 f"Function '{self.name}' expects "
                 f"{len(function.params)} arguments "
@@ -40,10 +62,7 @@ class FunctionCallNode(Node):
 
         local_scope.poem = environment.poem
 
-        for parameter, value in zip(
-                function.params,
-                values):
-
+        for parameter, value in zip(function.params, values):
             local_scope.define(
                 parameter,
                 value,
@@ -51,20 +70,9 @@ class FunctionCallNode(Node):
             )
 
         try:
-
-            function.body.evaluate(
-                local_scope
-            )
+            function.body.evaluate(local_scope)
 
         except ReturnException as result:
-
             return result.value
 
         return None
-
-    def __repr__(self):
-
-        return (
-            f"FunctionCallNode("
-            f"{self.name})"
-        )
