@@ -8,6 +8,7 @@ from AST.poetry.mood_node import MoodNode
 from AST.poetry.line_node import LineNode
 from AST.poetry.theme_node import ThemeNode
 from AST.poetry.stanza_node import StanzaNode
+from AST.poetry.form_node import FormNode
 
 from lexer.token import Token
 from lexer.token import TokenType as T
@@ -494,6 +495,38 @@ class Parser:
         body = self._block()
 
         return StanzaNode(body, start.line)
+    
+    def _recite(self):
+        """Parses a recite statement"""
+
+        start = self._expect(T.RECITE, "Expected recite")
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return ReciteNode(start.line)
+
+    def _form(self):
+        """Parses a form statement"""
+
+        start = self._expect(T.FORM, "Expected form")
+
+        if self._current().type not in (
+            T.HAIKU, T.COUPLET, T.LIMERICK, T.SONNET, T.FREE
+        ):
+            raise PoetreeError("Expected a valid poem form", self._current().line)
+
+        form = self._advance()
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return FormNode(form.text, start.line)
+
+
+    def _check_poem(self):
+        """Parses a check statement"""
+
+        start = self._expect(T.CHECK, "Expected check")
+        self._expect(T.SEMICOLON, "Expected ';'")
+
+        return CheckNode(start.line)
 
 
     # ==================================================
