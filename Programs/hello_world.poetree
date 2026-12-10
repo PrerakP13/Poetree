@@ -1,0 +1,3 @@
+poem "Hello World" {
+    speak "Hello World";
+}

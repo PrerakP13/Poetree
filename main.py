@@ -2,43 +2,36 @@ from lexer.lexer import Lexer
 from parser.parser import Parser
 from runtime.poem import Poem
 from runtime.environment import Environment
+import sys
 
-source = """
-poem "Loop Test" {
+# Read the PoeTree filename from the command line
+filename = sys.argv[1]
 
-   
+# Open and read the PoeTree program
+with open(filename, "r", encoding="utf-8") as file:
+    source = file.read()
 
-    verse factorial(n) {
-    when (n <= 1) {
-        echo 1;
-    }
-
-    echo n * factorial(n - 1);
-}
-
-speak(factorial(0));
-
-}
-
-
-"""
-
+# Run the lexer
 tokens = Lexer(source).tokenize()
-parser = Parser(tokens)
 
+# Run the parser
+parser = Parser(tokens)
 tree = parser.parse()
 
-
+# Create the poem environment
 poem = Poem()
 
 environment = Environment(
     poem=poem
 )
+
+# Execute the program
 try:
-   tree.evaluate(environment)
+    tree.evaluate(environment)
 except Exception as e:
     print(type(e).__name__)
     print(e)
+
 
 
 

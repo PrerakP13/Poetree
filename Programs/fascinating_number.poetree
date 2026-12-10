@@ -1,0 +1,50 @@
+poem "Fascinating Number" {
+
+    let number = 123;
+
+    let combined = "" + number
+                   + (number * 2)
+                   + (number * 3);
+
+    let fascinating = inspire;
+    let i = 0;
+    let j = 0;
+    let count = 0;
+
+    when length(combined) != 9 {
+        fascinating = silent;
+    }
+
+    refrain while i < length(combined) {
+
+        when combined[i] == "0" {
+            fascinating = silent;
+        }
+
+        count = 0;
+        j = 0;
+
+        refrain while j < length(combined) {
+
+            when combined[i] == combined[j] {
+                count = count + 1;
+            }
+
+            j = j + 1;
+        }
+
+        when count != 1 {
+            fascinating = silent;
+        }
+
+        i = i + 1;
+    }
+
+    when fascinating {
+        speak "Fascinating Number";
+    }
+    otherwise {
+        speak "Not a Fascinating Number";
+    }
+
+}

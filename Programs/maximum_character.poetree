@@ -1,0 +1,33 @@
+poem "Maximum Occurring Character" {
+
+    let text = "programming";
+    let maximum = text[0];
+    let maxCount = 0;
+    let i = 0;
+
+    refrain while i < length(text) {
+
+        let count = 0;
+        let j = 0;
+
+        refrain while j < length(text) {
+
+            when text[i] == text[j] {
+                count = count + 1;
+            }
+
+            j = j + 1;
+        }
+
+        when count > maxCount {
+            maxCount = count;
+            maximum = text[i];
+        }
+
+        i = i + 1;
+    }
+
+    speak "Most occurring character: " + maximum;
+    speak "Occurrences: " + maxCount;
+
+}

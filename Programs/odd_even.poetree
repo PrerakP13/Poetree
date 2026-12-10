@@ -1,0 +1,12 @@
+poem "Odd or Even" {
+
+    let number = 11;
+
+    when number % 2 == 0 {
+        speak "Even";
+    }
+    otherwise {
+        speak "Odd";
+    }
+
+}

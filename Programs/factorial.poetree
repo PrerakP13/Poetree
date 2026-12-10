@@ -1,0 +1,16 @@
+poem "Factorial" {
+
+    verse factorial(n) {
+
+        when n <= 1 {
+            echo 1;
+        }
+
+        echo n * factorial(n - 1);
+    }
+
+    let number = 5;
+
+    speak number + "! = " + factorial(number);
+
+}
