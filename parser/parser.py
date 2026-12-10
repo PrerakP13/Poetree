@@ -1,6 +1,8 @@
 from AST.statements.expression_stmt_node import ExpressionStmtNode
+from AST.statements.if_node import IfNode
 from AST.statements.variable_decl_node import VariableDeclNode
 from poetree_error import PoetreeError
+from AST.poetry.theme_node import ThemeNode
 
 from lexer.token import Token
 from lexer.token import TokenType as T
@@ -303,6 +305,55 @@ class Parser:
 
         return SpeakNode(
             value,
+            start.line
+        )
+    def _theme(self):
+        """Parses a theme statement"""
+
+        start = self._expect(T.THEME, "Expected theme")
+        name = self._expect(T.IDENTIFIER, "Expected theme name ")
+        self._expect(T.SEMICOLON,"Expected ';'")
+
+        return ThemeNode(name.text, start.line)
+
+    def _if_stmt(self):
+
+        start = self._expect(
+            T.WHEN,
+            "Expected when"
+        )
+
+        condition = self._expression()
+
+        body = self._block()
+
+        branches = [
+            (condition, body)
+        ]
+
+        fallback = None
+
+        while self._match(T.OTHERWISE):
+
+            if self._match(T.WHEN):
+
+                condition = self._expression()
+
+                body = self._block()
+
+                branches.append(
+                    (condition, body)
+                )
+
+            else:
+
+                fallback = self._block()
+
+                break
+
+        return IfNode(
+            branches,
+            fallback,
             start.line
         )
 

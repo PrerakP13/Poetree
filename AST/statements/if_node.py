@@ -13,7 +13,7 @@ class IfNode(Node):
     def evaluate(self, environment):
         for condition, block in self.branches:
             if need(condition.evaluate(environment), bool, "when",
-                    condition.line):
+                    self.line):
                 block.evaluate(environment)
                 return
         if self.otherwise is not None:
