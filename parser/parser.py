@@ -1,5 +1,7 @@
 from AST.statements.expression_stmt_node import ExpressionStmtNode
+from AST.statements.function_decl_node import FunctionDeclNode
 from AST.statements.if_node import IfNode
+from AST.statements.return_node import ReturnNode
 from AST.statements.variable_decl_node import VariableDeclNode
 from poetree_error import PoetreeError
 from AST.poetry.theme_node import ThemeNode
@@ -63,6 +65,80 @@ class Parser:
             self._current().line
         )
 
+    def _function_decl(self):
+        """
+        Parses a verse declaration.
+        """
+
+        start = self._expect(
+            T.VERSE,
+            "Expected verse"
+        )
+
+        name = self._expect(
+            T.IDENTIFIER,
+            "Expected function name"
+        )
+
+        self._expect(
+            T.LPAREN,
+            "Expected '('"
+        )
+
+        params = []
+
+        if not self._check(T.RPAREN):
+
+            param = self._expect(
+                T.IDENTIFIER,
+                "Expected parameter"
+            )
+
+            params.append(param.text)
+
+            while self._match(T.COMMA):
+                param = self._expect(
+                    T.IDENTIFIER,
+                    "Expected parameter"
+                )
+
+                params.append(param.text)
+
+        self._expect(
+            T.RPAREN,
+            "Expected ')'"
+        )
+
+        body = self._block()
+
+        return FunctionDeclNode(
+            name.text,
+            params,
+            body,
+            start.line
+        )
+
+    def _return_stmt(self):
+        """
+        Parses an echo statement.
+        """
+
+        start = self._expect(
+            T.ECHO,
+            "Expected echo"
+        )
+
+        value = self._expression()
+
+        self._expect(
+            T.SEMICOLON,
+            "Expected ';' after statement"
+        )
+
+        return ReturnNode(
+            value,
+            start.line
+        )
 
 
     def _assignment(self):
@@ -347,6 +423,8 @@ class Parser:
             start.line
         )
 
+
+
     # ==================================================
     # EXPRESSIONS
     # ==================================================
@@ -578,6 +656,10 @@ class Parser:
             )
 
             return value
+
+        print("Unexpected token:", token)
+        print("Token type:", token.type)
+        print("Token text:", token.text)
 
         raise PoetreeError(
             "Expected a value",

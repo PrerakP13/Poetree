@@ -10,15 +10,14 @@ class FunctionCallNode(Node):
     def __init__(self, name_token, arguments):
 
         self.name = name_token.text
-
         self.token = name_token
-
         self.arguments = arguments
 
     def evaluate(self, environment):
 
         function = environment.lookup_function(
-            self.name
+            self.name,
+            self.token.line
         )
 
         values = [
@@ -26,28 +25,29 @@ class FunctionCallNode(Node):
             for argument in self.arguments
         ]
 
-        if len(values) != len(function.parameters):
+        if len(values) != len(function.params):
 
             raise PoetreeError(
                 f"Function '{self.name}' expects "
-                f"{len(function.parameters)} arguments "
+                f"{len(function.params)} arguments "
                 f"but received {len(values)}.",
                 self.token.line
             )
 
         local_scope = Environment(
-            parent=environment
+            parent=function.closure
         )
 
         local_scope.poem = environment.poem
 
         for parameter, value in zip(
-                function.parameters,
+                function.params,
                 values):
 
-            local_scope.define_variable(
+            local_scope.define(
                 parameter,
-                value
+                value,
+                self.token.line
             )
 
         try:
@@ -63,6 +63,7 @@ class FunctionCallNode(Node):
         return None
 
     def __repr__(self):
+
         return (
             f"FunctionCallNode("
             f"{self.name})"
