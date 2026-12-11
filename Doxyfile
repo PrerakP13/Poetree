@@ -1,0 +1,23 @@
+PROJECT_NAME           = "Poetree"
+PROJECT_BRIEF          = "A poetry-focused domain specific language interpreter."
+OUTPUT_DIRECTORY       = docs/doxygen
+
+INPUT                  = .
+RECURSIVE              = YES
+
+FILE_PATTERNS          = *.py
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+JAVADOC_AUTOBRIEF      = YES
+MULTILINE_CPP_IS_BRIEF = YES
+
+OPTIMIZE_OUTPUT_JAVA   = YES
+
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
