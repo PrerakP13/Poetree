@@ -1,5 +1,6 @@
 from lexer.lexer import Lexer
 from parser.parser import Parser
+from poetree_error import PoetreeError
 from runtime.poem import Poem
 from runtime.environment import Environment
 import sys
@@ -28,8 +29,7 @@ environment = Environment(
 # Execute the program
 try:
     tree.evaluate(environment)
-except Exception as e:
-    print(type(e).__name__)
+except PoetreeError as e:
     print(e)
 
 

@@ -8,7 +8,8 @@ class CharAccessNode(Node):
     expression[index]
     """
 
-    def __init__(self, expression, index):
+    def __init__(self, expression, index, line):
+        self.line = line
         self.expression = expression
         self.index = index
 
@@ -22,7 +23,8 @@ class CharAccessNode(Node):
 
         if idx < 0 or idx >= len(text):
             raise PoetreeError(
-                f"Character index {idx} is out of range."
+                f"Character index {idx} is out of range.",
+                self.line
             )
 
         return text[idx]

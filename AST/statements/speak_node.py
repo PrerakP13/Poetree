@@ -13,6 +13,6 @@ class SpeakNode(Node):
     def evaluate(self, environment):
         v = self.value.evaluate(environment)
         if v is None:
-            raise PoetreeError("nothing to speak (verse didn't echo)",
+            raise PoetreeError("nothing to speak (verse didn't echo) \n Function did not return a value.",
                                self.line)
         print(text(v))

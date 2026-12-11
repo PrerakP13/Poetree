@@ -697,7 +697,7 @@ class Parser:
 
         while self._check(T.LBRACKET):
 
-            self._advance()
+            start = self._advance()
 
             index = self._expression()
 
@@ -708,7 +708,8 @@ class Parser:
 
             value = CharAccessNode(
                 value,
-                index
+                index,
+                start.line
             )
 
         return value
