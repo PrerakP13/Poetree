@@ -1,6 +1,10 @@
 from AST.node import Node
 
-
+##
+# @brief Represents a Poetree boolean literal.
+#
+# inspire evaluates to True and silent evaluates to False.
+#
 class BooleanNode(Node):
     """
     Poetree booleans.

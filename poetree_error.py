@@ -1,3 +1,9 @@
+##
+# @brief Represents an interpreter error.
+#
+# Stores an error message and source line
+# number for user-friendly error reporting.
+#
 class PoetreeError(Exception):
 
     def __init__(self, message: str, line: int) -> None:

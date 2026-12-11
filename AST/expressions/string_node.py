@@ -1,6 +1,10 @@
 from AST.node import Node
 
-
+##
+# @brief Represents a string literal in the AST.
+#
+# String nodes evaluate to their stored string value.
+#
 class StringNode(Node):
     """
     String literal.

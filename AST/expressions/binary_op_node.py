@@ -3,7 +3,12 @@ from AST.node import Node
 from poetree_error import PoetreeError
 from lexer.token import TokenType as T
 
-
+##
+# @brief Represents a binary expression.
+#
+# Supports arithmetic, comparison, equality,
+# and logical operators.
+#
 class BinaryOpNode(Node):
 
     def __init__(self, left, operator, right):

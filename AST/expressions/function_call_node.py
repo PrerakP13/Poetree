@@ -5,7 +5,12 @@ from runtime_exception import ReturnException
 from poetree_error import PoetreeError
 from runtime.builtin_verses import BUILTINS
 
-
+##
+# @brief Represents a verse call expression.
+#
+# Evaluates argument expressions, creates a new
+# scope, and executes the target verse.
+#
 class FunctionCallNode(Node):
 
     def __init__(self, name_token, arguments):

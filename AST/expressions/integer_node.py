@@ -1,5 +1,9 @@
 from AST.node import Node
-
+##
+# @brief Represents an integer literal in the AST.
+#
+# Integer nodes evaluate to their stored numeric value.
+#
 
 class IntegerNode(Node):
     """

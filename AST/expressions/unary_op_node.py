@@ -1,7 +1,11 @@
 from AST.node import Node
 from lexer.token import TokenType as T
 
-
+##
+# @brief Represents a unary expression.
+#
+# Supports unary minus and logical not.
+#
 class UnaryOpNode(Node):
     """
     Unary operations.

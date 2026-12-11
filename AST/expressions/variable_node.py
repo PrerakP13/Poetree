@@ -1,6 +1,11 @@
 from AST.node import Node
 
-
+##
+# @brief Represents a variable lookup expression.
+#
+# Retrieves the value of a variable from the current
+# environment during evaluation.
+#
 class VariableNode(Node):
     """
     Variable lookup.

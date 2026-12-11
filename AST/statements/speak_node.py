@@ -4,7 +4,11 @@ from AST.node import Node
 from poetree_error import PoetreeError
 from runtime.values import text
 
-
+##
+# @brief Represents a speak statement.
+#
+# Evaluates an expression and prints its value.
+#
 @dataclass
 class SpeakNode(Node):
     value: Node

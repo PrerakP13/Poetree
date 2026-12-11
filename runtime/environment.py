@@ -1,5 +1,12 @@
 from poetree_error import PoetreeError
 
+
+##
+# @brief Represents a runtime scope.
+#
+# Stores variables, verses, and access
+# to the current poem during execution.
+#
 class Environment:
     def __init__(self, parent=None, poem=None):
         self.parent = parent

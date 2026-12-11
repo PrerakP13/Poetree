@@ -7,7 +7,12 @@ from poetree_error import PoetreeError
 BUILTIN_NAMES = ("length", "syllables", "rhymes", "lineCount", "wordCount",
                  "lineAt", "fits")
 
-
+##
+# @brief Represents a verse declaration.
+#
+# Stores a user-defined function in the
+# current environment.
+#
 @dataclass
 class Verse:
     params: list  # parameter names

@@ -2,7 +2,11 @@ from AST.node import Node
 
 from poetree_error import PoetreeError
 
-
+##
+# @brief Represents string character access.
+#
+# Evaluates expressions such as text[index].
+#
 class CharAccessNode(Node):
     """
     expression[index]

@@ -4,7 +4,12 @@ from AST.node import Node
 from poetree_error import PoetreeError
 from runtime_exception import ReturnException
 
-
+##
+# @brief Stores the poem currently being built.
+#
+# Maintains title, form, theme, mood,
+# stanzas, and poem metadata.
+#
 @dataclass
 class PoemNode(Node):
     title: str
