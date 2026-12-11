@@ -616,3 +616,227 @@ Example output:
 ```text
 Error on line 12: Variable 'x' is not declared.
 ```
+
+# Non-Trivial Algorithms and Data Structures
+
+## Recursive-Descent Parsing
+
+Poetree uses a recursive-descent parser to convert tokens into an Abstract Syntax Tree (AST). Each grammar rule in the EBNF is implemented as a parsing function. Operator precedence is enforced by organizing expression parsing into multiple levels.
+
+Example hierarchy:
+
+```text
+logicalOr
+    ↓
+logicalAnd
+    ↓
+equality
+    ↓
+comparison
+    ↓
+term
+    ↓
+factor
+    ↓
+unary
+    ↓
+primary
+```
+
+This structure ensures that expressions such as:
+
+```poetree
+2 + 3 * 4
+```
+
+are parsed correctly as:
+
+```text
+      +
+     / \
+    2   *
+       / \
+      3   4
+```
+
+rather than:
+
+```text
+      *
+     / \
+    +   4
+   / \
+  2   3
+```
+
+This algorithm allows operator precedence and associativity to be handled naturally.
+
+---
+
+## Environment Chain Data Structure
+
+Poetree implements scope using a linked chain of Environment objects.
+
+```text
+Global Environment
+        ↑
+Function Call 1
+        ↑
+Function Call 2
+```
+
+Each environment contains:
+
+```python
+variables
+functions
+parent
+poem
+```
+
+Variable lookup searches the current environment and then recursively searches parent environments.
+
+```python
+x = lookup(current)
+if not found:
+    lookup(parent)
+```
+
+This structure supports nested scopes, local variables, and recursive function calls.
+
+---
+
+## Recursive Function Execution
+
+Poetree supports recursion through function calls that create new environments.
+
+Example:
+
+```poetree
+verse factorial(n) {
+
+    when n <= 1 {
+        echo 1;
+    }
+
+    echo n * factorial(n - 1);
+}
+```
+
+Execution creates a chain of activation records:
+
+```text
+factorial(5)
+    factorial(4)
+        factorial(3)
+            factorial(2)
+                factorial(1)
+```
+
+Each call receives its own local scope, preventing variables from interfering with other calls.
+
+---
+
+## Function Returns Using Exceptions
+
+Returning from a deeply nested function is implemented using a custom exception called `ReturnException`.
+
+```python
+raise ReturnException(value)
+```
+
+When an `echo` statement executes, the exception immediately exits the current function body.
+
+```python
+try:
+    function.body.evaluate(...)
+except ReturnException as result:
+    return result.value
+```
+
+This avoids manually propagating return values through every AST node type.
+
+---
+
+## Abstract Syntax Tree (AST)
+
+The parser produces an Abstract Syntax Tree representing the structure of the source program.
+
+Example:
+
+```poetree
+let x = 5 + 3;
+```
+
+produces:
+
+```text
+VariableDeclNode
+        |
+    BinaryOpNode(+)
+      /       \
+Integer(5) Integer(3)
+```
+
+The AST allows parsing and execution to be separated. After parsing is complete, execution occurs through recursive evaluation of AST nodes.
+
+---
+
+## Character Indexing
+
+Poetree supports string indexing using square brackets.
+
+```poetree
+text[2]
+```
+
+Character access is implemented using a `CharAccessNode`.
+
+The node:
+
+1. Evaluates the string expression.
+2. Evaluates the index expression.
+3. Verifies the index is within bounds.
+4. Returns the requested character.
+
+Example:
+
+```poetree
+"Hello"[1]
+```
+
+returns:
+
+```text
+e
+```
+
+Bounds checking prevents invalid memory access and provides meaningful runtime errors.
+
+---
+
+## Poem Storage Structure
+
+The poem under construction is stored in a Poem object.
+
+Stanzas are stored as a nested list:
+
+```python
+[
+    [
+        "line 1",
+        "line 2"
+    ],
+    [
+        "line 3"
+    ]
+]
+```
+
+This representation makes it easy to:
+
+- Count lines
+- Count words
+- Retrieve lines by index
+- Print stanzas with blank lines between them
+- Perform form validation
