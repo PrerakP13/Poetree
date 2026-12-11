@@ -421,3 +421,198 @@ Expected ';' after statement.
 ```
 
 Errors terminate interpretation without crashing the interpreter.
+
+# Non-Trivial Code Explanation
+
+## Recursive-Descent Parser
+
+The parser is implemented using recursive-descent parsing. Each grammar rule from the Poetree EBNF is translated into a corresponding parser method. Expression precedence is handled by splitting parsing into multiple levels, including logical operators, equality operators, comparison operators, arithmetic operators, unary operators, and primary expressions.
+
+Example:
+
+```python
+def _term(self):
+
+    left = self._factor()
+
+    while self._current().type in (
+        T.PLUS,
+        T.MINUS
+    ):
+
+        op = self._advance()
+
+        right = self._factor()
+
+        left = BinaryOpNode(
+            left,
+            op,
+            right
+        )
+
+    return left
+```
+
+This ensures that expressions such as:
+
+```poetree
+2 + 3 * 4
+```
+
+are parsed correctly according to operator precedence.
+
+---
+
+## Environment and Scope Resolution
+
+The Environment class implements lexical scoping through chained environments.
+
+```python
+def lookup(self, name, line):
+
+    env = self._owner(
+        "variables",
+        name
+    )
+
+    if env is None:
+        raise PoetreeError(
+            f"Variable '{name}' is not declared.",
+            line
+        )
+
+    return env.variables[name]
+```
+
+A variable lookup searches the current scope and then recursively searches enclosing scopes. This mechanism supports nested blocks, functions, and recursion.
+
+---
+
+## Function Closures
+
+When a verse is declared, a closure environment is stored with the function.
+
+```python
+environment.define_function(
+    self.name,
+    Verse(
+        self.params,
+        self.body,
+        environment
+    ),
+    self.line
+)
+```
+
+When the function is called, a child environment is created from the stored closure.
+
+```python
+local_scope = Environment(
+    parent=function.closure
+)
+```
+
+This allows functions to access variables that were visible when they were defined.
+
+---
+
+## Function Returns
+
+Function returns are implemented using a custom exception.
+
+```python
+raise ReturnException(
+    self.value.evaluate(environment)
+)
+```
+
+The exception unwinds execution until it reaches the function call.
+
+```python
+try:
+
+    function.body.evaluate(
+        local_scope
+    )
+
+except ReturnException as result:
+
+    return result.value
+```
+
+This eliminates the need to manually propagate return values through every AST node.
+
+---
+
+## Binary Expression Evaluation
+
+A single BinaryOpNode class evaluates all arithmetic, comparison, and logical operators.
+
+```python
+if op == T.PLUS:
+
+    if isinstance(left, str) or isinstance(right, str):
+        return str(left) + str(right)
+
+    return left + right
+```
+
+This implementation supports both integer addition and string concatenation while sharing the same AST node type.
+
+---
+
+## Character Indexing
+
+Poetree supports string indexing using square brackets.
+
+```poetree
+text[2]
+```
+
+The parser recognizes indexing expressions within the postfix parsing stage.
+
+```python
+while self._check(T.LBRACKET):
+
+    start = self._advance()
+
+    index = self._expression()
+
+    self._expect(
+        T.RBRACKET,
+        "Expected ']'"
+    )
+
+    value = CharAccessNode(
+        value,
+        index,
+        start.line
+    )
+```
+
+This allows indexing to be applied repeatedly and maintains correct operator precedence.
+
+---
+
+## Error Handling
+
+All syntax and runtime errors are reported using the custom PoetreeError class.
+
+```python
+class PoetreeError(Exception):
+
+    def __str__(self):
+        return (
+            f"Error on line "
+            f"{self.line}: "
+            f"{self.message}"
+        )
+```
+
+This ensures users receive meaningful messages with source line numbers instead of Python tracebacks.
+
+Example output:
+
+```text
+Error on line 12: Variable 'x' is not declared.
+```
